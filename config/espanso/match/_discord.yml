@@ -1,4 +1,9 @@
 matches: 
+  - trigger: "?hack"
+    replace: "?hack {{clipb}}"
+    vars:
+      - name: "clipb"
+        type: "clipboard"
   - regex: "3"
     replace: "<t:{{output}}:R>"
     vars:

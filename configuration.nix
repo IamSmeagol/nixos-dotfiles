@@ -21,6 +21,7 @@
   # allow dynamically linked binaries
   programs.nix-ld.enable = true;
   environment.systemPackages = with pkgs; [
+    gnome-keyring
     nixpkgs-reviewFull
     typst
     gh
@@ -39,6 +40,7 @@
     tree
     bat
     fzf
+    file
   ];
 
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];

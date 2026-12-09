@@ -4,7 +4,6 @@
   boot = {
 
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "rd.udev.log_level=3"
@@ -118,7 +117,10 @@
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
+  services.xserver.libinput = {
+    enable = true;
+    mouse.middleEmulation = false;
+  };
 
   programs.xwayland.enable = true;
   services.picom.enable = true;

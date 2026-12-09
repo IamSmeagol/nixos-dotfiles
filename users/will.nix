@@ -70,6 +70,27 @@ in
     source = create_symlink "${dotfiles}/${subpath}";
     recursive = true;
   }) configs;
+  xdg.desktopEntries.anki = {
+    name = "Anki";
+    comment = "An intelligent spaced-repetition memory training program";
+    exec = "env QTWEBENGINE_FORCE_USE_GBM=0 anki %f";
+    genericName = "Flashcards";
+    icon = "anki";
+    categories = [
+      "Education"
+      "Languages"
+      "Qt"
+    ];
+    terminal = false;
+    mimeType = [
+      "application/x-colpkg"
+      "application/x-apkg"
+      "application/x-anki"
+      "application/x-ankiaddon"
+      "application/vnd.anki"
+    ];
+
+  };
 
   home.packages = with pkgs; [
     neovim
@@ -90,7 +111,6 @@ in
     rofi
     flameshot
     jellyfin-desktop
-    handbrake
     osu-lazer-bin
     vlc
     makemkv
@@ -98,10 +118,12 @@ in
     flac
     wine
     ddrescue
-    ffmpeg-full
     prismlauncher
     nmap
     fish
+    obs-studio
+    screenkey
+    obsidian
     maim
     octaveFull
     libreoffice-qt
@@ -110,6 +132,12 @@ in
     libratbag
     piper
     xdotool
+    radare2
     tmux
+    deadlock-mod-manager
   ];
+  services.easyeffects.enable = true;
+  services.easyeffects.preset = {
+    input = "MicPreset";
+  };
 }

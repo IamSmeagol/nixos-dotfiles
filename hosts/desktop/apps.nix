@@ -19,6 +19,8 @@
     cdemu-daemon
     cdemu-client
     spotify
+    anki
+    easyeffects
 
   ];
   programs.gamescope.enable = true;
